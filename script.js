@@ -54,15 +54,15 @@ for (let i = 0; i < friendFavorites.length; i++){
 
 
 // 6. Store the result in an array called foodsWithA. Print out the array.
-const foodsWithA = []
+const foodsWithA = [] //New, empty array
 
 for (let i = 0; i < friendFavorites.length; i++){
   if (friendFavorites[i].includes("a") ){
-    foodsWithA.push(friendFavorites[i]);
+    foodsWithA.push(friendFavorites[i]); //Add words with a to the empty array
   }
 }
 
-console.log(foodsWithA);
+console.log(foodsWithA); //Print the array with words with an 'a'
 
 
 
@@ -77,12 +77,12 @@ const shortFoodNames = ["Soup", "Crepe", "Kiwi", "Egg", "Crab", "Steak", "Cake",
 // 9. Print both arrays and compare:
 // "There are more long-named foods." OR "There are more short-named foods."
 function longerList(list1, list2){
-  if(list1.length > list2.length){
+  if(list1.length > list2.length){ //Large words have the longer list
     console.log("There are more long-named foods");
-  }else if(list1.length < list2.length){
+  }else if(list1.length < list2.length){ //Small words have the longer list
     console.log("There are more short-named foods");
   }else{
-    console.log("There are same amount in both lists");
+    console.log("There are same amount in both lists"); //Same amount of words in the list
   }
 }
 
@@ -93,16 +93,17 @@ longerList(longFoodNames, shortFoodNames);
 
 function longestItem(myArray){
 
-  let len = 0;
-  let index = 0;
+  //Set variables to Base Case of 0 (no words in list)
+  let len = 0; //Tracks the length of the longest word in the array
+  let index = 0; //Tracks where the longest word is in the array
 
   for(let i = 0; i < myArray.length; i++){
-    if (myArray[i].length > len){
-      index = i;
-      len = myArray[i].length;
+    if (myArray[i].length > len){ //Lets assume if two strings are equal then we will always prioritize the first one in the array
+      index = i; //Saves the place in the array where the longest word is
+      len = myArray[i].length; //Set the len to be the new longest word
     }
   }
-
+//Call the function
   return "The longest food name in the list is " + myArray[index] + " with " + len + " characters."
 }
 
