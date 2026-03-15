@@ -91,4 +91,19 @@ longerList(longFoodNames, shortFoodNames);
 // 10. STRETCH: Find the longest food name and print:
 // "The longest food name in the list is ______ with ___ characters."
 
+function longestItem(myArray){
 
+  let len = 0;
+  let index = 0;
+
+  for(let i = 0; i < myArray.length; i++){
+    if (myArray[i].length > len){
+      index = i;
+      len = myArray[i].length;
+    }
+  }
+
+  return "The longest food name in the list is " + myArray[index] + " with " + len + " characters."
+}
+
+longestItem(longFoodNames);
